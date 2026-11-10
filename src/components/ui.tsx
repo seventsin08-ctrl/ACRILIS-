@@ -8,7 +8,7 @@ import {
   View, type ViewProps, type ViewStyle, type StyleProp,
 } from 'react-native';
 import Animated, {
-  FadeInDown, useAnimatedStyle, useSharedValue, withRepeat, withSpring, withTiming,
+  FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withSpring, withTiming,
 } from 'react-native-reanimated';
 import { haptic } from '@/lib/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -74,12 +74,12 @@ export function Card({ style, children, padded = true, onPress, inverse, ...rest
   return <View style={[base, style]} {...rest}>{children}</View>;
 }
 
-/** Fades content in on mount unless reduced motion is on. */
+/** Gentle fade-in on mount (no bouncing or sliding) unless reduced motion is on. */
 export function Appear({ children, index = 0, style }: { children: React.ReactNode; index?: number; style?: StyleProp<ViewStyle> }) {
   const { reduceMotion } = useTheme();
   if (reduceMotion) return <View style={style}>{children}</View>;
   return (
-    <Animated.View style={style} entering={FadeInDown.delay(Math.min(index, 8) * 40).springify().damping(18)}>
+    <Animated.View style={style} entering={FadeIn.duration(220).delay(Math.min(index, 5) * 25)}>
       {children}
     </Animated.View>
   );

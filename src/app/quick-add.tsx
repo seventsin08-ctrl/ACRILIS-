@@ -36,7 +36,7 @@ export default function QuickAdd() {
         <BlurView intensity={40} tint={scheme} style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
       </Pressable>
-      <Animated.View entering={reduceMotion ? undefined : FadeInDown.springify().damping(18)} style={{ backgroundColor: colors.background, borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, padding: space.xl, paddingBottom: Math.max(insets.bottom, space.lg) + space.md }}>
+      <Animated.View entering={reduceMotion ? undefined : FadeInDown.duration(220)} style={{ backgroundColor: colors.background, borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, padding: space.xl, paddingBottom: Math.max(insets.bottom, space.lg) + space.md }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.lg }}>
           <Txt variant="title2">Quick add</Txt>
           <IconButton icon="close" label="Close" tone="fill" size={32} onPress={() => goBack()} />

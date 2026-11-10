@@ -4,8 +4,8 @@ import { Alert, View } from 'react-native';
 import { TextField } from '@/components/fields';
 import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
-import { Sheet } from '@/components/Sheet';
-import { Appear, Button, Txt } from '@/components/ui';
+import { Dialog } from '@/components/Dialog';
+import { Button, Txt } from '@/components/ui';
 import { cloudAvailable, useAuth } from '@/stores/auth';
 import { space } from '@/theme/tokens';
 
@@ -16,15 +16,13 @@ export default function Welcome() {
   return (
     <Screen scroll={false}>
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: space.lg }}>
-        <Appear><Logo size={112} /></Appear>
-        <Appear index={1}><Txt variant="largeTitle" align="center">ACRILIS</Txt></Appear>
-        <Appear index={2}>
-          <Txt tone="secondary" align="center" style={{ maxWidth: 300 }}>
-            Your personal OS — money, bills, vehicles, groceries, schedule and documents in one calm place.
-          </Txt>
-        </Appear>
+        <Logo size={112} />
+        <Txt variant="largeTitle" align="center">ACRILIS</Txt>
+        <Txt tone="secondary" align="center" style={{ maxWidth: 300 }}>
+          Your personal OS — money, bills, vehicles, groceries, schedule and documents in one calm place.
+        </Txt>
       </View>
-      <Appear index={3} style={{ gap: space.md, paddingBottom: space.xxxl }}>
+      <View style={{ gap: space.md, paddingBottom: space.xxxl }}>
         {cloudAvailable ? (
           <>
             <Button title="Create account" onPress={() => router.push('/(auth)/sign-up')} variant="inverse" />
@@ -36,8 +34,8 @@ export default function Welcome() {
           </Txt>
         )}
         <Button title="Use on this device only" variant="plain" onPress={() => setLocalOpen(true)} />
-      </Appear>
-      <Sheet visible={localOpen} onClose={() => setLocalOpen(false)} title="Device-only profile">
+      </View>
+      <Dialog visible={localOpen} onClose={() => setLocalOpen(false)} title="Device-only profile">
         <Txt tone="secondary" style={{ marginBottom: space.lg }}>
           Your data stays on this phone and is not backed up to the cloud. You can export backups anytime and turn on Face ID / fingerprint lock in Settings.
         </Txt>
@@ -46,7 +44,7 @@ export default function Welcome() {
           setBusy(true);
           try { await useAuth.getState().continueLocal(name); } catch (e) { Alert.alert('Error', (e as Error).message); } finally { setBusy(false); }
         }} />
-      </Sheet>
+      </Dialog>
     </Screen>
   );
 }

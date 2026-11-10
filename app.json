@@ -20,7 +20,7 @@
     "android": {
       "package": "com.acrilis.app",
       "adaptiveIcon": {
-        "backgroundColor": "#F2F2F4",
+        "backgroundColor": "#1C1C1E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -48,7 +48,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "imageWidth": 160,
+          "imageWidth": 220,
           "resizeMode": "contain",
           "backgroundColor": "#F2F2F4",
           "dark": {
