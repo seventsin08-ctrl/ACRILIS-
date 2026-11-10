@@ -110,8 +110,13 @@ async function pull(): Promise<{ pulled: number; conflicts: number }> {
         const t = r.table_name as TableName;
         const local = await d.first<Record<string, unknown>>(`SELECT * FROM ${t} WHERE id = ?`, [r.id]);
         if (local && local.user_id !== uid) continue; // never cross accounts
-        if (local && local.sync_status === 'pending') {
+        if (local && (local.sync_status === 'pending' || local.sync_status === 'conflict')) {
+          // Unsynced local edits (or an unresolved conflict) are never overwritten.
           if (local.remote_updated_at === r.updated_at) continue;
+          const open = local.sync_status === 'conflict'
+            ? await d.first<{ remote_updated_at: string }>('SELECT remote_updated_at FROM sync_conflicts WHERE user_id = ? AND table_name = ? AND record_id = ?', [uid, t, r.id])
+            : null;
+          if (open?.remote_updated_at === r.updated_at) continue;
           await recordConflict(t, local, r);
           conflicts++;
           continue;

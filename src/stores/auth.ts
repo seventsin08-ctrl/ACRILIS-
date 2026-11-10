@@ -5,7 +5,7 @@
  *   configured). Data stays on the device; protect it with the biometric lock.
  * All local data is keyed by the user id, so accounts on the same device never see each other's records.
  */
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/services/secure';
 import { create } from 'zustand';
 import { setRepoUser } from '@/db/repo';
 import { uuid } from '@/lib/id';

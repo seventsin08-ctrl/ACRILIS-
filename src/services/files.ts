@@ -9,7 +9,7 @@ import { AESEncryptionKey, AESKeySize, AESSealedData, aesDecryptAsync, aesEncryp
 import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/services/secure';
 import { Alert } from 'react-native';
 import { uuid } from '@/lib/id';
 
