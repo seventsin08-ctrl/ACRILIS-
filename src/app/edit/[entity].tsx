@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/nav';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm, useWatch, type Resolver } from 'react-hook-form';
 import { Alert, View } from 'react-native';
@@ -75,7 +76,7 @@ export default function EditEntity() {
       await cfg.afterSave?.(rid!, rec, isNew);
       logActivity(isNew ? 'created' : 'updated', cfg.activityEntity, rid!, `${isNew ? 'Added' : 'Updated'} ${cfg.label(rec)}`);
       haptic('success');
-      router.back();
+      goBack();
     } catch (e) {
       haptic('error');
       Alert.alert("Couldn't save", (e as Error).message);
@@ -93,7 +94,7 @@ export default function EditEntity() {
           if (row) cleanupAttachments(row);
           logActivity('deleted', cfg.activityEntity, id!, `Deleted ${row ? cfg.label(row) : cfg.noun}`);
           haptic('warning');
-          router.back();
+          goBack();
         } catch (e) { Alert.alert("Couldn't delete", (e as Error).message); }
       } },
     ]);

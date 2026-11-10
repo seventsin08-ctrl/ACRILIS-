@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { goBack } from '@/lib/nav';
 import React, { useState } from 'react';
 import { Alert } from 'react-native';
 import { ImageField, TextField } from '@/components/fields';
@@ -31,7 +31,7 @@ export default function Profile() {
       const r = await useAuth.getState().updateProfile({ name: name.trim(), email: user.mode === 'cloud' ? email : undefined });
       haptic('success');
       if (r.emailChangePending) Alert.alert('Confirm your new email', 'We sent confirmation links. Your email changes after you confirm.');
-      else router.back();
+      else goBack();
     } catch (e) { Alert.alert("Couldn't update profile", (e as Error).message); } finally { setBusy(false); }
   };
 

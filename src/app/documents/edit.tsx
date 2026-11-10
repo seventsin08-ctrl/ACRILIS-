@@ -1,4 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/nav';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { DateField, SelectField, TextField } from '@/components/fields';
@@ -56,7 +57,7 @@ export default function EditDocument() {
         logActivity('created', 'document', id, `Added ${title}`);
       }
       haptic('success');
-      router.back();
+      goBack();
     } catch (e) {
       Alert.alert("Couldn't save document", (e as Error).message);
     } finally { setBusy(false); }

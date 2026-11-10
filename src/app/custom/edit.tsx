@@ -1,3 +1,4 @@
+import { goBack } from '@/lib/nav';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, View } from 'react-native';
@@ -47,7 +48,7 @@ export default function EditTracker() {
     if (id) await db.trackers.update(id, rec);
     else { const nid = await db.trackers.insert(rec); logActivity('created', 'tracker', nid, `Created tracker ${name}`); }
     haptic('success');
-    router.back();
+    goBack();
   };
 
   return (

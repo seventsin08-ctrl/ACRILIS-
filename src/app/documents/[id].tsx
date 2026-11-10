@@ -1,3 +1,4 @@
+import { goBack } from '@/lib/nav';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
@@ -60,7 +61,7 @@ export default function DocumentDetail() {
       await db.documents.update(d.id, { file_path: null });
       await db.documents.remove(d.id);
       logActivity('deleted', 'document', d.id, `Deleted ${d.title}`);
-      router.back();
+      goBack();
     } },
   ]);
 

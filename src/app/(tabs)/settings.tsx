@@ -6,12 +6,11 @@ import { Screen } from '@/components/Screen';
 import { Card, ListRow, Section, Txt } from '@/components/ui';
 import { useT } from '@/i18n';
 import { dateTime, useFormatDeps } from '@/lib/format';
-import { ACCENTS } from '@/theme/tokens';
 import { resetBootstrap } from '@/services/bootstrap';
 import { useAuth } from '@/stores/auth';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/ThemeProvider';
-import { space } from '@/theme/tokens';
+import { ACCENTS, space } from '@/theme/tokens';
 
 export default function Settings() {
   const t = useT();

@@ -1,12 +1,11 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Switch, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { Button, Card, IconButton, ListRow, Txt } from '@/components/ui';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/haptics';
 import { DEFAULT_DASHBOARD, type DashboardCard, useSettings } from '@/stores/settings';
 import { space } from '@/theme/tokens';
-import { Switch } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const LABEL: Record<DashboardCard, Parameters<ReturnType<typeof useT>>[0]> = {

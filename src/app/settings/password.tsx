@@ -1,5 +1,6 @@
+import { goBack } from '@/lib/nav';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Alert } from 'react-native';
@@ -28,7 +29,7 @@ export default function Password() {
       await useAuth.getState().updatePassword(v.password);
       haptic('success');
       Alert.alert('Password updated');
-      router.back();
+      goBack();
     } catch (e) { haptic('error'); setError((e as Error).message); }
   });
   return (

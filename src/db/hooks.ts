@@ -13,8 +13,9 @@ export function useLiveQuery<T>(fn: () => Promise<T>, tables: ChangeKey[], deps:
   const [error, setError] = useState<Error | null>(null);
   const [loading, setLoading] = useState(true);
   const fnRef = useRef(fn);
-  fnRef.current = fn;
   const seq = useRef(0);
+  // keep the latest query function without re-subscribing (declared first so it runs before the fetch effect)
+  useEffect(() => { fnRef.current = fn; });
 
   const run = useCallback(async () => {
     const my = ++seq.current;

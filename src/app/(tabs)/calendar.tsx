@@ -30,6 +30,7 @@ export default function CalendarScreen() {
 
   const sel = fromISODate(selected);
   const range = useMemo(() => {
+    const sel = fromISODate(selected);
     if (mode === 'month') return { start: toISODate(startOfWeek(startOfMonth(sel))), end: toISODate(endOfWeek(endOfMonth(sel))) };
     if (mode === 'week') return { start: toISODate(startOfWeek(sel)), end: toISODate(endOfWeek(sel)) };
     if (mode === 'day') return { start: selected, end: selected };

@@ -1,4 +1,5 @@
 /** ACRILIS core UI kit. */
+import { goBack } from '@/lib/nav';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect } from 'react';
@@ -38,8 +39,8 @@ export function PressableScale({ children, style, onPress, disabled, scaleTo = 0
     <AnimatedPressable
       {...rest}
       disabled={disabled}
-      onPressIn={() => { if (!reduceMotion) s.value = withSpring(scaleTo, { damping: 20, stiffness: 400 }); }}
-      onPressOut={() => { s.value = withSpring(1, { damping: 15, stiffness: 300 }); }}
+      onPressIn={() => { if (!reduceMotion) s.set(withSpring(scaleTo, { damping: 20, stiffness: 400 })); }}
+      onPressOut={() => { s.set(withSpring(1, { damping: 15, stiffness: 300 })); }}
       onPress={(e) => { if (hapticKind) haptic(hapticKind); onPress?.(e); }}
       style={[style, a, disabled && { opacity: 0.45 }]}
     >
@@ -226,7 +227,7 @@ export function ProgressBar({ value, color, height = 8, track, accessibilityLabe
   const { colors, reduceMotion } = useTheme();
   const pct = Math.max(0, Math.min(100, value));
   const w = useSharedValue(reduceMotion ? pct : 0);
-  useEffect(() => { w.value = reduceMotion ? pct : withTiming(pct, { duration: 700 }); }, [pct, reduceMotion, w]);
+  useEffect(() => { w.set(reduceMotion ? pct : withTiming(pct, { duration: 700 })); }, [pct, reduceMotion, w]);
   const a = useAnimatedStyle(() => ({ width: `${w.value}%` }));
   const c = color ?? (value > 100 ? colors.danger : colors.accent);
   return (
@@ -255,7 +256,7 @@ export function EmptyState({ icon = 'sparkles-outline', title, message, actionLa
 export function Skeleton({ height = 16, width = '100%', radius: r = 8, style }: { height?: number; width?: number | `${number}%`; radius?: number; style?: StyleProp<ViewStyle> }) {
   const { colors, reduceMotion } = useTheme();
   const o = useSharedValue(0.5);
-  useEffect(() => { if (!reduceMotion) o.value = withRepeat(withTiming(1, { duration: 800 }), -1, true); }, [o, reduceMotion]);
+  useEffect(() => { if (!reduceMotion) o.set(withRepeat(withTiming(1, { duration: 800 }), -1, true)); }, [o, reduceMotion]);
   const a = useAnimatedStyle(() => ({ opacity: o.value }));
   return <Animated.View style={[{ height, width, borderRadius: r, backgroundColor: colors.fill }, a, style]} />;
 }
@@ -315,7 +316,7 @@ export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
 }
 
 export function BackButton({ onPress }: { onPress?: () => void }) {
-  return <IconButton icon="chevron-back" label="Back" onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))} />;
+  return <IconButton icon="chevron-back" label="Back" onPress={onPress ?? (() => (router.canGoBack() ? goBack() : router.replace('/')))} />;
 }
 
 const styles = StyleSheet.create({

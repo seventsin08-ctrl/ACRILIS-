@@ -1,3 +1,4 @@
+import { goBack } from '@/lib/nav';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
@@ -135,7 +136,7 @@ export default function GroceryList() {
             await completeShopping(list.id, { logExpense: finish.log, accountId: finish.account, amount: parseToMinor(finish.amount, getSettings().currency) ?? 0 });
             haptic('success');
             setFinish(null);
-            router.back();
+            goBack();
           }} />
         </>}
       </Sheet>

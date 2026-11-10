@@ -1,3 +1,4 @@
+import { goBack } from '@/lib/nav';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -31,14 +32,14 @@ export default function QuickAdd() {
   ];
   return (
     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-      <Pressable style={StyleSheet.absoluteFill} onPress={() => router.back()} accessibilityLabel="Close quick add" accessibilityRole="button">
+      <Pressable style={StyleSheet.absoluteFill} onPress={() => goBack()} accessibilityLabel="Close quick add" accessibilityRole="button">
         <BlurView intensity={40} tint={scheme} style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
       </Pressable>
       <Animated.View entering={reduceMotion ? undefined : FadeInDown.springify().damping(18)} style={{ backgroundColor: colors.background, borderTopLeftRadius: radius.xxl, borderTopRightRadius: radius.xxl, padding: space.xl, paddingBottom: Math.max(insets.bottom, space.lg) + space.md }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.lg }}>
           <Txt variant="title2">Quick add</Txt>
-          <IconButton icon="close" label="Close" tone="fill" size={32} onPress={() => router.back()} />
+          <IconButton icon="close" label="Close" tone="fill" size={32} onPress={() => goBack()} />
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: space.lg }}>
           {items.map((it) => (

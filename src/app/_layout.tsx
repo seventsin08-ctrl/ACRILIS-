@@ -32,24 +32,28 @@ function Root() {
   const [dbError, setDbError] = useState<Error | null>(null);
   const hydrated = useSettingsHydrated();
 
-  const boot = async () => {
-    setDbError(null);
-    try {
-      await migrate(await getDriver());
-      setDbReady(true);
-      await useAuth.getState().init();
-    } catch (e) {
-      setDbError(e as Error);
-    }
-  };
-
-  useEffect(() => { boot(); }, []);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        await migrate(await getDriver());
+        if (!alive) return;
+        setDbReady(true);
+        await useAuth.getState().init();
+      } catch (e) {
+        if (alive) setDbError(e as Error);
+      }
+    })();
+    return () => { alive = false; };
+  }, [attempt]);
   useEffect(() => { if (hydrated) startLockWatcher(); }, [hydrated]);
   useEffect(() => { SystemUI.setBackgroundColorAsync(colors.background).catch(() => {}); }, [colors.background]);
   useEffect(() => {
     if (status !== 'loading' && hydrated) SplashScreen.hideAsync().catch(() => {});
   }, [status, hydrated]);
-  useEffect(() => { if (status === 'signedIn' && user) onUserReady(user.id); }, [status, user?.id]);
+  const userId = user?.id;
+  useEffect(() => { if (status === 'signedIn' && userId) onUserReady(userId); }, [status, userId]);
 
   // Email verification / password reset deep links
   useEffect(() => {
@@ -72,7 +76,7 @@ function Root() {
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 12, backgroundColor: colors.background }}>
         <Txt variant="title2">Couldn't open your data</Txt>
         <Txt tone="secondary" align="center">{dbError.message}</Txt>
-        <Button title="Try again" onPress={boot} />
+        <Button title="Try again" onPress={() => { setDbError(null); setAttempt((n) => n + 1); }} />
       </View>
     );
   }
@@ -103,7 +107,8 @@ function useSettingsHydrated() {
   const [h, setH] = useState(useSettings.persist.hasHydrated());
   useEffect(() => {
     const off = useSettings.persist.onFinishHydration(() => setH(true));
-    setH(useSettings.persist.hasHydrated());
+    // hydration may have finished between the first render and this subscription
+    if (useSettings.persist.hasHydrated()) Promise.resolve().then(() => setH(true));
     return off;
   }, []);
   return h;

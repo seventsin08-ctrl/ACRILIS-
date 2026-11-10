@@ -3,7 +3,7 @@
  * Amounts are stored as INTEGER minor units (e.g. centavos) in SQLite, never as floats.
  * Parsing/rounding uses decimal.js so "0.1 + 0.2" style float errors never reach storage.
  */
-import Decimal from 'decimal.js';
+import { Decimal } from 'decimal.js';
 
 export const CURRENCIES = [
   { code: 'PHP', name: 'Philippine Peso', symbol: '₱', decimals: 2 },

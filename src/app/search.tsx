@@ -17,14 +17,14 @@ export default function Search() {
 
   useEffect(() => { recentItems().then(setRecent); }, []);
   useEffect(() => {
-    if (q.trim().length < 2) { setHits(null); return; }
-    setBusy(true);
-    const h = setTimeout(() => globalSearch(q, types).then(setHits).finally(() => setBusy(false)), 200);
+    if (q.trim().length < 2) return;
+    const h = setTimeout(() => { setBusy(true); globalSearch(q, types).then(setHits).finally(() => setBusy(false)); }, 200);
     return () => clearTimeout(h);
   }, [q, types]);
 
   const open = (h: SearchHit) => { pushRecent(h); router.push(h.route as never); };
-  const sorted = hits ? (sort === 'az' ? [...hits].sort((a, b) => a.title.localeCompare(b.title)) : hits) : null;
+  const visible = q.trim().length < 2 ? null : hits;
+  const sorted = visible ? (sort === 'az' ? [...visible].sort((a, b) => a.title.localeCompare(b.title)) : visible) : null;
 
   return (
     <Screen back title="Search" keyboard>
