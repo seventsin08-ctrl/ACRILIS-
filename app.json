@@ -1,25 +1,121 @@
 {
   "expo": {
-    "name": "acrilis",
+    "name": "ACRILIS",
     "slug": "acrilis",
+    "scheme": "acrilis",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.acrilis.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "ACRILIS uses Face ID to unlock your private data.",
+        "NSPhotoLibraryUsageDescription": "ACRILIS needs photo access to attach receipts, vehicle photos and documents.",
+        "NSCameraUsageDescription": "ACRILIS uses the camera to capture receipts and documents.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.acrilis.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F2F2F4",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#F2F2F4",
+          "dark": {
+            "backgroundColor": "#000000",
+            "image": "./assets/splash-icon.png"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#1C1C1E",
+          "sounds": [
+            "./assets/sounds/ambient.wav",
+            "./assets/sounds/bright.wav",
+            "./assets/sounds/calm.wav",
+            "./assets/sounds/classic_alert.wav",
+            "./assets/sounds/crystal.wav",
+            "./assets/sounds/deep.wav",
+            "./assets/sounds/digital_pulse.wav",
+            "./assets/sounds/double_tap.wav",
+            "./assets/sounds/drop.wav",
+            "./assets/sounds/echo.wav",
+            "./assets/sounds/focus.wav",
+            "./assets/sounds/gentle_chime.wav",
+            "./assets/sounds/glass.wav",
+            "./assets/sounds/minimal_ping.wav",
+            "./assets/sounds/reminder.wav",
+            "./assets/sounds/ripple.wav",
+            "./assets/sounds/soft_bell.wav",
+            "./assets/sounds/soft_piano.wav",
+            "./assets/sounds/urgent.wav",
+            "./assets/sounds/warm_tone.wav"
+          ]
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "ACRILIS uses Face ID to unlock your private data."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ACRILIS needs photo access to attach receipts, vehicle photos and documents.",
+          "cameraPermission": "ACRILIS uses the camera to capture receipts and documents.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-localization",
+      "expo-font",
+      "expo-image",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
