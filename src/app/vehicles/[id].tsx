@@ -11,7 +11,7 @@ import { useLiveQuery } from '@/db/hooks';
 import { db } from '@/db/models';
 import { SERVICE_TYPES } from '@/features/options';
 import { date, money, shortDate, useFormatDeps } from '@/lib/format';
-import { daysUntil } from '@/lib/dates';
+import { advance, daysUntil, todayISO } from '@/lib/dates';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
 
@@ -40,7 +40,7 @@ export default function VehicleDetail() {
   const total = services.reduce((s, x) => s + (x.cost ?? 0), 0);
   const year = new Date().getFullYear();
   const ytd = services.filter((s) => s.date.startsWith(String(year))).reduce((s, x) => s + (x.cost ?? 0), 0);
-  const months = Array.from({ length: 6 }).map((_, i) => { const d = new Date(); d.setMonth(d.getMonth() - 5 + i); return d.toISOString().slice(0, 7); });
+  const months = Array.from({ length: 6 }).map((_, i) => advance(todayISO().slice(0, 8) + '01', 'monthly', i - 5).slice(0, 7));
   const trend = months.map((m) => ({ label: m.slice(5), values: [services.filter((s) => s.date.startsWith(m)).reduce((s, x) => s + (x.cost ?? 0), 0)] }));
 
   return (

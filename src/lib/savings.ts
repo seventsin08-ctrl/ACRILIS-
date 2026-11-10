@@ -1,5 +1,5 @@
 /** Pure savings-goal math. These are calculations from the owner's own numbers — not financial advice. */
-import { daysUntil, monthsBetween, todayISO } from './dates';
+import { advance, daysUntil, monthsBetween, todayISO } from './dates';
 import { divideCeil, percent } from './money';
 
 export interface GoalPlan {
@@ -35,9 +35,7 @@ export function planGoal(
     }
   }
   // average monthly contribution over the last 6 months (only positive deposits)
-  const sixMonthsAgo = new Date(today);
-  sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-  const cutoff = sixMonthsAgo.toISOString().slice(0, 10);
+  const cutoff = advance(today, 'monthly', -6);
   const recent = contributions.filter((c) => c.date >= cutoff && c.amount > 0);
   let projectedDate: string | null = null;
   if (remaining === 0) projectedDate = today;
@@ -46,9 +44,7 @@ export function planGoal(
     const months = Math.max(1, monthsBetween(first, today) + 1);
     const avg = recent.reduce((s, c) => s + c.amount, 0) / months;
     if (avg > 0) {
-      const d = new Date(today);
-      d.setMonth(d.getMonth() + Math.ceil(remaining / avg));
-      projectedDate = d.toISOString().slice(0, 10);
+      projectedDate = advance(today, 'monthly', Math.ceil(remaining / avg));
     }
   }
   const onTrack = g.target_date && projectedDate ? projectedDate <= g.target_date : null;

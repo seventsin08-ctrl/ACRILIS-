@@ -1,5 +1,5 @@
 import * as LocalAuthentication from 'expo-local-authentication';
-import { AppState } from 'react-native';
+import { Alert, AppState } from 'react-native';
 import { create } from 'zustand';
 import { getSettings } from './settings';
 
@@ -57,4 +57,17 @@ export function startLockWatcher() {
       useLock.setState({ backgroundAt: null });
     }
   });
+}
+
+/**
+ * Confirmation for sensitive actions: biometrics/passcode when the device supports it,
+ * otherwise an explicit confirmation dialog.
+ */
+export async function confirmSensitive(reason: string): Promise<boolean> {
+  const { available } = await biometricsAvailable();
+  if (available) return authenticate(reason);
+  return new Promise((resolve) => Alert.alert('Confirm', reason, [
+    { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+    { text: 'Continue', onPress: () => resolve(true) },
+  ]));
 }
