@@ -58,6 +58,7 @@ export async function setupNotificationCategories() {
 }
 
 export async function permissionStatus() {
+  if (Platform.OS === 'web') return { granted: false, canAskAgain: false };
   const s = await Notifications.getPermissionsAsync();
   return { granted: s.granted || s.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL, canAskAgain: s.canAskAgain };
 }

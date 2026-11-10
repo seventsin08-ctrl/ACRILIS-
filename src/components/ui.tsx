@@ -16,31 +16,35 @@ import { MIN_TOUCH, radius, space, type as typeScale, type TypeVariant } from '@
 export type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 /* ---------------- Text ---------------- */
-type Tone = 'primary' | 'secondary' | 'tertiary' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse' | 'onAccent';
+type Tone = 'primary' | 'secondary' | 'tertiary' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse' | 'onAccent' | 'hero';
 export function Txt({ variant = 'body', tone = 'primary', style, align, ...rest }: TextProps & { variant?: TypeVariant; tone?: Tone; align?: TextStyle['textAlign'] }) {
   const { colors } = useTheme();
   const color = {
     primary: colors.text, secondary: colors.textSecondary, tertiary: colors.textTertiary, accent: colors.accent,
-    success: colors.success, warning: colors.warning, danger: colors.danger, inverse: colors.onInverse, onAccent: colors.onAccent,
+    success: colors.success, warning: colors.warning, danger: colors.danger, inverse: colors.onInverse, onAccent: colors.onAccent, hero: colors.onHero,
   }[tone];
   return <Text maxFontSizeMultiplier={1.6} {...rest} style={[typeScale[variant], { color, textAlign: align }, style]} />;
 }
 
 /* ---------------- Press with spring scale ---------------- */
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+/** Pressable that springs down slightly when touched. Layout styles apply to the pressable itself. */
 export function PressableScale({ children, style, onPress, disabled, scaleTo = 0.97, hapticKind = 'light', ...rest }: PressableProps & { style?: StyleProp<ViewStyle>; scaleTo?: number; hapticKind?: Parameters<typeof haptic>[0] | null; children?: React.ReactNode }) {
   const { reduceMotion } = useTheme();
   const s = useSharedValue(1);
   const a = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
-    <Pressable
+    <AnimatedPressable
       {...rest}
       disabled={disabled}
       onPressIn={() => { if (!reduceMotion) s.value = withSpring(scaleTo, { damping: 20, stiffness: 400 }); }}
       onPressOut={() => { s.value = withSpring(1, { damping: 15, stiffness: 300 }); }}
       onPress={(e) => { if (hapticKind) haptic(hapticKind); onPress?.(e); }}
+      style={[style, a, disabled && { opacity: 0.45 }]}
     >
-      <Animated.View style={[a, style, disabled && { opacity: 0.45 }]}>{children}</Animated.View>
-    </Pressable>
+      {children}
+    </AnimatedPressable>
   );
 }
 
@@ -48,7 +52,7 @@ export function PressableScale({ children, style, onPress, disabled, scaleTo = 0
 export function Card({ style, children, padded = true, onPress, inverse, ...rest }: ViewProps & { padded?: boolean; onPress?: () => void; inverse?: boolean }) {
   const { colors, scheme } = useTheme();
   const base: ViewStyle = {
-    backgroundColor: inverse ? colors.inverse : colors.surface,
+    backgroundColor: inverse ? colors.hero : colors.surface,
     borderRadius: radius.xl,
     padding: padded ? space.lg : 0,
     borderWidth: scheme === 'dark' ? StyleSheet.hairlineWidth : 0,
@@ -157,8 +161,8 @@ export function IconTile({ icon, color, size = 36, filled }: { icon: IconName; c
   );
 }
 
-export function ListRow({ icon, iconColor, title, subtitle, value, valueTone, detail, onPress, chevron = !!onPress, right, left, last, accessibilityHint, onLongPress }: {
-  icon?: IconName; iconColor?: string; title: string; subtitle?: string | null; value?: string | null; valueTone?: Tone; detail?: string | null; onPress?: () => void;
+export function ListRow({ icon, iconColor, title, subtitle, value, valueTone, detail, onPress, chevron = !!onPress, right, left, last, accessibilityHint, onLongPress, badge }: {
+  icon?: IconName; iconColor?: string; title: string; subtitle?: string | null; value?: string | null; valueTone?: Tone; detail?: string | null; onPress?: () => void; badge?: React.ReactNode;
   chevron?: boolean; right?: React.ReactNode; left?: React.ReactNode; last?: boolean; accessibilityHint?: string; onLongPress?: () => void;
 }) {
   const { colors } = useTheme();
@@ -168,6 +172,7 @@ export function ListRow({ icon, iconColor, title, subtitle, value, valueTone, de
       <View style={{ flex: 1, minWidth: 0 }}>
         <Txt variant="callout" numberOfLines={1} style={{ fontWeight: '500' }}>{title}</Txt>
         {!!subtitle && <Txt variant="footnote" tone="secondary" numberOfLines={2}>{subtitle}</Txt>}
+        {badge ? <View style={{ marginTop: 4 }}>{badge}</View> : null}
       </View>
       {(value || detail) && (
         <View style={{ alignItems: 'flex-end', maxWidth: '45%' }}>

@@ -128,7 +128,7 @@ function DashCard({ id, d, suggestions }: { id: DashboardCard; d: Dashboard; sug
             {d.billsDue.length === 0 ? <Txt tone="secondary" style={{ paddingVertical: space.lg }}>No bills due in the next two weeks.</Txt> :
               d.billsDue.map((b, i) => (
                 <ListRow key={b.id} icon="receipt-outline" title={b.name} subtitle={`${shortDate(b.due_date)} · ${relativeDay(b.due_date) || `${daysUntil(b.due_date)} days`}`}
-                  value={money(b.amount - b.paid)} right={<Pill label={STATUS_META[b.status].label} tone={STATUS_META[b.status].tone} />} chevron={false}
+                  value={money(b.amount - b.paid)} badge={<Pill label={STATUS_META[b.status].label} tone={STATUS_META[b.status].tone} />} chevron={false}
                   onPress={() => router.push(`/bills/${b.id}`)} last={i === d.billsDue.length - 1} />
               ))}
           </Card>
@@ -139,11 +139,11 @@ function DashCard({ id, d, suggestions }: { id: DashboardCard; d: Dashboard; sug
       return (
         <Section title={t('monthlySpending')} action="Reports" onAction={() => router.push('/finance/reports')}>
           <Card inverse style={{ gap: space.md }} onPress={() => router.push('/finances')}>
-            <Txt variant="footnote" tone="inverse" style={{ opacity: 0.7 }}>Spent {shortDate(d.period.start)} – {shortDate(d.period.end)}</Txt>
-            <Txt variant="money" tone="inverse" adjustsFontSizeToFit numberOfLines={1}>{money(d.summary.expense)}</Txt>
+            <Txt variant="footnote" tone="hero" style={{ opacity: 0.7 }}>Spent {shortDate(d.period.start)} – {shortDate(d.period.end)}</Txt>
+            <Txt variant="money" tone="hero" adjustsFontSizeToFit numberOfLines={1}>{money(d.summary.expense)}</Txt>
             {d.budget > 0 && <>
               <ProgressBar value={pct} color={pct > 100 ? colors.danger : '#30D158'} track="rgba(255,255,255,0.15)" accessibilityLabel="Budget used" />
-              <Txt variant="footnote" tone="inverse" style={{ opacity: 0.7 }}>{Math.round(pct)}% of {money(d.budget)} budget · {money(Math.max(0, d.budget - d.summary.expense))} left</Txt>
+              <Txt variant="footnote" tone="hero" style={{ opacity: 0.7 }}>{Math.round(pct)}% of {money(d.budget)} budget · {money(Math.max(0, d.budget - d.summary.expense))} left</Txt>
             </>}
             <View style={{ flexDirection: 'row', gap: space.md }}>
               <MiniStat label={t('income')} value={money(d.summary.income)} />
@@ -264,8 +264,8 @@ function ago(iso: string) {
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, padding: space.md }}>
-      <Txt variant="caption" tone="inverse" style={{ opacity: 0.6 }}>{label}</Txt>
-      <Txt variant="headline" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>{value}</Txt>
+      <Txt variant="caption" tone="hero" style={{ opacity: 0.6 }}>{label}</Txt>
+      <Txt variant="headline" tone="hero" numberOfLines={1} adjustsFontSizeToFit>{value}</Txt>
     </View>
   );
 }

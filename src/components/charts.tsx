@@ -13,10 +13,10 @@ export function Ring({ value, size = 64, stroke = 7, color, label, children }: {
   const pct = Math.max(0, Math.min(100, value));
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="progressbar" accessibilityLabel={label} accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}>
-      <Svg width={size} height={size} style={{ position: 'absolute' }}>
+      <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.fill} strokeWidth={stroke} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={color ?? colors.accent} strokeWidth={stroke} fill="none" strokeLinecap="round"
-          strokeDasharray={`${(c * pct) / 100} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+          strokeDasharray={`${(c * pct) / 100} ${c}`} />
       </Svg>
       {children ?? <Txt variant="caption" style={{ fontWeight: '700' }}>{Math.round(pct)}%</Txt>}
     </View>
@@ -32,9 +32,9 @@ export function Donut({ data, size = 140, thickness = 18, center }: { data: { la
   const summary = data.map((d) => `${d.label} ${total ? Math.round((d.value / total) * 100) : 0}%`).join(', ');
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }} accessibilityLabel={`Chart: ${summary}`}>
-      <Svg width={size} height={size} style={{ position: 'absolute' }}>
+      <Svg width={size} height={size} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.fill} strokeWidth={thickness} fill="none" />
-        <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>
+        <G>
           {total > 0 && data.map((d, i) => {
             const len = (Math.max(0, d.value) / total) * c;
             const gap = data.length > 1 ? Math.min(3, len / 3) : 0;

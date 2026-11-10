@@ -55,7 +55,7 @@ export default function Bills() {
               {list.length === 0 ? <EmptyState icon="checkmark-done-outline" title="Nothing here" /> : list.map((b, i) => (
                 <ListRow key={b.id} icon={(BILL_CATEGORIES.find((c) => c.value === b.category)?.icon ?? 'receipt-outline') as never} iconColor="#FF9F0A"
                   title={b.name + (b.active ? '' : ' (inactive)')} subtitle={`${shortDate(b.due_date)}${relativeDay(b.due_date) ? ' · ' + relativeDay(b.due_date) : ''} · ${b.recurrence === 'none' ? 'one-time' : b.recurrence}`}
-                  value={money(b.amount)} right={<Pill label={STATUS_META[b.status].label} tone={STATUS_META[b.status].tone} />} chevron={false}
+                  value={money(b.amount)} badge={<Pill label={STATUS_META[b.status].label} tone={STATUS_META[b.status].tone} />} chevron={false}
                   onPress={() => router.push(`/bills/${b.id}`)} last={i === list.length - 1} />
               ))}
             </Card>

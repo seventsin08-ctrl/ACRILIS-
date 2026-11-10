@@ -42,12 +42,12 @@ export default function Finances() {
           <Appear>
             <Card inverse style={{ gap: space.md, marginBottom: space.lg }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Txt variant="footnote" tone="inverse" style={{ opacity: 0.7 }}>Total balance</Txt>
+                <Txt variant="footnote" tone="hero" style={{ opacity: 0.7 }}>Total balance</Txt>
                 <Pressable onPress={() => set({ hideBalances: !hide })} hitSlop={12} accessibilityRole="button" accessibilityLabel={hide ? 'Show balances' : 'Hide balances'}>
-                  <Ionicons name={hide ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.onInverse} />
+                  <Ionicons name={hide ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.onHero} />
                 </Pressable>
               </View>
-              <Txt variant="money" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>{money(total + credit)}</Txt>
+              <Txt variant="money" tone="hero" numberOfLines={1} adjustsFontSizeToFit>{money(total + credit)}</Txt>
               <View style={{ flexDirection: 'row', gap: space.md }}>
                 <Inner label="This month in" value={money(data.summary.income)} />
                 <Inner label="This month out" value={money(data.summary.expense)} />
@@ -141,8 +141,8 @@ export default function Finances() {
 function Inner({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, padding: space.md }}>
-      <Txt variant="caption" tone="inverse" style={{ opacity: 0.6 }}>{label}</Txt>
-      <Txt variant="headline" tone="inverse" numberOfLines={1} adjustsFontSizeToFit>{value}</Txt>
+      <Txt variant="caption" tone="hero" style={{ opacity: 0.6 }}>{label}</Txt>
+      <Txt variant="headline" tone="hero" numberOfLines={1} adjustsFontSizeToFit>{value}</Txt>
     </View>
   );
 }
